@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  nodes,
   ...
 }:
 let
@@ -57,6 +58,9 @@ let
 
   prometheus_host = "prometheus";
   prometheus_domain = "${prometheus_host}.${tailnet_domain}";
+
+  crowdsec_host = "lapi.crowdsec";
+  crowdsec_domain = "${crowdsec_host}.${tailnet_domain}";
 
   actualbudget_host = "budget";
   actualbudget_domain = "${actualbudget_host}.${tailnet_domain}";
@@ -131,6 +135,19 @@ in
                 };
               }
             );
+
+          edge-proxy-addrs =
+            let
+              nodes-with-edge = lib.filterAttrs (_: attrs: attrs.config.glyph.nginx.edge.enable or false) nodes;
+              node-addrs = lib.mapAttrsToList (
+                _: attrs: headscale_addresses.${attrs.config.networking.hostName}
+              ) nodes-with-edge;
+            in
+            node-addrs
+            ++ [
+              "127.0.0.1"
+              "::1"
+            ];
         };
 
         nextcloud = {
@@ -150,7 +167,8 @@ in
         headscale = {
           host = headscale_host;
           domain = headscale_domain;
-          address_space = "100.64.0.0/10";
+          address_space_v4 = "100.64.0.0/10";
+          address_space_v6 = "fd7a:115c:a1e0::/48";
 
           net = {
             name = tailnet;
@@ -279,6 +297,18 @@ in
         alertmanager = {
           bindaddr = "127.0.0.1";
           bindport = 34540;
+        };
+
+        crowdsec = {
+          lapi = {
+            host = crowdsec_host;
+            domain = crowdsec_domain;
+            bindport = 34550;
+          };
+          metrics = {
+            bindaddr = "127.0.0.1";
+            bindport = 34552;
+          };
         };
 
         actualbudget = {

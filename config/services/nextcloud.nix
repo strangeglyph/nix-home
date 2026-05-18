@@ -6,12 +6,9 @@
 with lib;
 let
   cfg = config.services.nextcloud;
+  gservices = config.globals.services;
 in
 {
-  imports = [
-    ./nginx-common.nix
-  ];
-
   options.glyph.nextcloud.enable = mkEnableOption { };
 
   config = mkIf config.glyph.nextcloud.enable {
@@ -53,6 +50,9 @@ in
         mail_smtpport = 465;
         mail_smtphost = "smtp.migadu.com";
         mail_smtpauth = true;
+
+        log_type = "syslog";
+        trusted_proxies = gservices.nginx.edge-proxy-addrs;
       };
 
       phpOptions = {

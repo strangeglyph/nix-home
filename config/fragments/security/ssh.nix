@@ -52,7 +52,10 @@ in
       allowSFTP = false;
 
       extraConfig = lib.mkAfter ''
-        Match Address ${gservices.headscale.address_space}
+        Match Address ${gservices.headscale.address_space_v4}
+            PermitRootLogin yes
+            
+        Match Address ${gservices.headscale.address_space_v6}
             PermitRootLogin yes
       '';
     };

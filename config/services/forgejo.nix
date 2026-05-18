@@ -9,6 +9,7 @@ let
   inherit (lib) mkIf mkEnableOption;
   glyph = config.glyph;
   globals = config.globals;
+  gservices = globals.services;
   inherit (globals.services.kanidm) makeOidc;
   kanidm_host = globals.services.kanidm.machine;
   g_forgejo = globals.services.forgejo;
@@ -66,6 +67,7 @@ in
 
         security = {
           LOGIN_REMEMBER_DAYS = 180;
+          REVERSE_PROXY_TRUSTED_PROXIES = lib.concatStringsSep "," gservices.nginx.edge-proxy-addrs;
         };
 
         openid = {

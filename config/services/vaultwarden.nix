@@ -4,10 +4,6 @@ let
   globals_vw = config.globals.services.vaultwarden;
 in
 {
-  imports = [
-    ./nginx-common.nix
-  ];
-
   options.glyph.vaultwarden.enable = lib.mkEnableOption { };
 
   config = lib.mkIf cfg.enable {

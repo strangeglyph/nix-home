@@ -18,7 +18,6 @@ let
 in
 {
   imports = [
-    ./nginx-common.nix
     ./headscale-domains.nix
   ];
 

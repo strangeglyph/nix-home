@@ -9,6 +9,9 @@ let
   enable = config.services.nginx.enable;
 in
 {
+  imports = [
+    ./edge.nix
+  ];
 
   options.security.acme = {
     http-challenge-host = mkOption {
@@ -54,10 +57,6 @@ in
       virtualHosts = lib.optionalAttrs (cfg.http-challenge-host != null) {
         "${cfg.http-challenge-host}" = {
           enableACME = true;
-
-          locations."~* \\.(php)$" = {
-            return = "301 https://ash-speed.hetzner.com/10GB.bin";
-          };
         };
       };
     };

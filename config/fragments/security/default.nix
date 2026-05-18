@@ -36,6 +36,7 @@ in
     ./kernel.nix
     ./pam.nix
     ./network.nix
+    ./crowdsec
   ];
 
   config = {

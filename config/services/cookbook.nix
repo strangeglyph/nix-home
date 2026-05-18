@@ -19,10 +19,6 @@ let
   );
 in
 {
-  imports = [
-    ./nginx-common.nix
-  ];
-
   options.services.cookbook = {
     enable = mkEnableOption "cookbook service";
     vhost = mkOption { type = types.str; };

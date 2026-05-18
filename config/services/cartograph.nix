@@ -20,10 +20,6 @@ let
   );
 in
 {
-  imports = [
-    ./nginx-common.nix
-  ];
-
   options.services.cartograph = {
     enable = mkEnableOption "cartograph service";
     vhost = mkOption { type = types.str; };

@@ -38,6 +38,10 @@ in
 
       mediaLocation = cfg.mediaDir;
 
+      environment = {
+        IMMICH_TRUSTED_PROXIES = lib.concatStringsSep "," gservices.nginx.edge-proxy-addrs;
+      };
+
       settings = {
         backup.database = {
           cronExpression = "0 02 * * *";

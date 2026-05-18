@@ -13,11 +13,10 @@
     ./minecraft.nix
     ./monitoring
     ./nextcloud.nix
-    ./nginx-public.nix
+    ./nginx
     ./oauth2_proxy.nix
     ./paperless.nix
     ./restic-server.nix
-    #./spacebar.nix
     ./syncproxy.nix
     ./vaultwarden.nix
   ];

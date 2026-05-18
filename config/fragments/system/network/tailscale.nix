@@ -60,7 +60,7 @@ in
       "TS_DEBUG_FIREWALL_MODE=nftables"
     ];
 
-    networking.firewall.trustedInterfaces = [ "tailscale0" ];
+    networking.firewall.trustedInterfaces = [ config.services.tailscale.interfaceName ];
 
     systemd.tmpfiles.settings."10-taildrop" = mkIf cfg.taildrop.enable {
       "${cfg.taildrop.directory}".d = {

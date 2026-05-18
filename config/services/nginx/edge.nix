@@ -5,17 +5,11 @@
 }:
 let
   inherit (lib) mkEnableOption mkIf;
-  cfg = config.glyph.nginx-public;
+  cfg = config.glyph.nginx.edge;
   globals = config.globals;
 in
 {
-  imports = [
-    ./nginx-common.nix
-  ];
-
-  options.glyph.nginx-public = {
-    enable = mkEnableOption "Public-facing nginx reverse proxy";
-  };
+  options.glyph.nginx.edge.enable = mkEnableOption "Public-facing nginx reverse proxy";
 
   config = mkIf cfg.enable {
     security.acme = {
@@ -47,10 +41,10 @@ in
             useACMEHost = config.security.acme.http-challenge-host;
             globalRedirect = "cloud.${globals.domains.base}";
           };
-          "~^(.*\\.)?${config.globals.services.headscale.net.domain}$" = {
+          "*.${config.globals.services.headscale.net.domain}$" = {
             forceSSL = true;
             useACMEHost = config.globals.domains.base;
-            locations."/(.*)".return = "200 '${builtins.readFile ../../assets/interstice-landing.html}'";
+            locations."~ /(.*)".return = "200 '${builtins.readFile ../../../assets/interstice-landing.html}'";
           };
         }
       ]

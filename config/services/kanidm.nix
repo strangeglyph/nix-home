@@ -25,10 +25,6 @@ let
   );
 in
 {
-  imports = [
-    ./nginx-common.nix
-  ];
-
   options.glyph.kanidm.enable = lib.mkEnableOption { };
   options.glyph.kanidm.crossProvision = lib.mkOption {
     type = lib.types.attrOf lib.types.anything;

@@ -16,6 +16,9 @@ in
     restic-server.enable = true;
     monitoring.grafana.enable = true;
     monitoring.prometheus.enable = true;
+    crowdsec = {
+      agent.enable = true;
+    };
     immich.enable = true;
   };
 

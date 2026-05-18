@@ -61,9 +61,7 @@ in
         http = {
           server_host = "127.0.0.1";
           server_port = gservices.home-assistant.bindport;
-          trusted_proxies = [
-            "127.0.0.1"
-          ];
+          trusted_proxies = gservices.nginx.edge-proxy-addrs;
           use_x_forwarded_for = true;
         };
         default_config = {

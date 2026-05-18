@@ -28,7 +28,7 @@ in
       with-pw = true;
     };
 
-    nginx-public.enable = true;
+    nginx.edge.enable = true;
     nextcloud.enable = true;
     kanidm.enable = true;
     headscale.enable = true;
@@ -37,6 +37,11 @@ in
     forgejo.enable = true;
     paperless.enable = true;
     actualbudget.enable = true;
+    crowdsec = {
+      server.enable = true;
+      agent.enable = true;
+      edge.enable = true;
+    };
   };
 
   services = {
