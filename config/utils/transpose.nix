@@ -16,28 +16,38 @@ in
       options = {
         kanidm = mkOption {
           type = types.listOf (
-            types.submodule {
-              options.sops = mkOption {
-                type = types.attrsOf types.anything;
-                description = "Sops config to transpose for SSO";
-                default = { };
-              };
-              options.age = mkOption {
-                type = types.attrsOf types.anything;
-                description = "Agenix config to transpose for SSO";
-                default = { };
-              };
-              options.provision = mkOption {
-                type = types.attrsOf types.anything;
-                description = "transpose kanidm provision";
-                default = { };
-              };
-              options.provision-extra = mkOption {
-                type = types.attrsOf types.anything;
-                description = "things to put into kanidm.provision.extraJsonFile";
-                default = { };
-              };
-            }
+            types.submodule (
+              { options, ... }:
+              {
+                options.sops = mkOption {
+                  type = types.attrsOf types.anything;
+                  description = "Sops config to transpose for SSO";
+                  default = { };
+                };
+                options.age = mkOption {
+                  type = types.attrsOf types.anything;
+                  description = "Agenix config to transpose for SSO";
+                  default = { };
+                };
+                options.provision = mkOption {
+                  type = types.attrsOf types.anything;
+                  description = "transpose kanidm provision";
+                  default = { };
+                };
+                options.provision-extra = mkOption {
+                  type = types.attrsOf types.anything;
+                  description = "things to put into kanidm.provision.extraJsonFile";
+                  default = { };
+                };
+                # Provenance information for extra provision
+                options.provision-extra-information = mkOption {
+                  type = types.raw;
+                  internal = true;
+                  readOnly = true;
+                  default = options.provision-extra.definitionsWithLocations;
+                };
+              }
+            )
           );
           default = [ ];
         };
