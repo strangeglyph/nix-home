@@ -20,8 +20,8 @@ let
   transposed-age = lib.catAttrs "age" transposed-kanidm;
   transposed-sops = lib.catAttrs "sops" transposed-kanidm;
   transposed-provision = lib.catAttrs "provision" transposed-kanidm;
-  transposed-extra-provision = json.type.merge { } (
-    lib.map (x: { value = x; }) (lib.catAttrs "provision-extra" transposed-kanidm)
+  transposed-extra-provision = json.type.merge [ "glyph.transpose.kanidm.provision-extra" ] (
+    lib.concatMap (fragment: fragment.provision-extra-information) transposed-kanidm
   );
 in
 {
@@ -69,7 +69,7 @@ in
     ];
 
     services.kanidm = {
-      package = pkgs.kanidmWithSecretProvisioning_1_11;
+      package = pkgs.kanidmWithSecretProvisioning_1_12;
 
       client = {
         enable = true;

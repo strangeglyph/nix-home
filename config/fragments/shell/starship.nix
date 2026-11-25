@@ -11,8 +11,6 @@ let
   cfg = config.glyph.starship;
 
   jj = lib.getExe pkgs.jujutsu;
-  starship-jj = inputs.starship-jj.packages.${pkgs.stdenv.hostPlatform.system}.starship-jj;
-  starship-jj-bin = lib.getExe' starship-jj "starship-jj";
   jjMkModule = type: override: { inherit type; } // override;
   starship-jj-settings = {
     module = [
@@ -56,9 +54,9 @@ in
             "[\\[$username@$hostname\\]](green)\n"
             "$nix_shell"
             "$directory"
-            "$git_branch"
-            "$git_commit"
-            "$git_status"
+            # "$git_branch"
+            # "$git_commit"
+            # "$git_status"
             "\${custom.jj}"
             "\n"
             "$character"
@@ -106,7 +104,7 @@ in
             format = "[$user]($style)";
           };
           custom.jj = {
-            command = "${starship-jj-bin} --ignore-working-copy starship prompt --starship-config ${starship-jj-config}";
+            command = "${lib.getExe pkgs.starship-jj} --ignore-working-copy starship prompt --starship-config ${starship-jj-config}";
             format = "at $output";
             ignore_timeout = true;
             use_stdin = false;

@@ -55,7 +55,7 @@ in
     };
     nextcloud = {
       hostName = globals.services.nextcloud.domain;
-      package = pkgs.nextcloud33;
+      package = pkgs.nextcloud34;
     };
     postgresql.package = pkgs.postgresql_18;
   };

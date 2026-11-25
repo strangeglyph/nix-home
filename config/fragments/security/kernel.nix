@@ -20,7 +20,7 @@ in
         Requires lockdown to be enabled in kconfig, which nixos 
         currently (03/2026) does not do.
       '';
-      default = "integrity";
+      default = null; # TODO(27.05) was "integrity" (noop on 26.05, fails on 26.11 because it's now enabled but no certificates are provided);
       type = types.nullOr (
         types.enum [
           "integrity"

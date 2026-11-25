@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   config,
   pkgs,
@@ -40,14 +39,17 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [ pkgs.hicolor-icon-theme ]; # Soft-required by noctalia
+    environment.systemPackages = [
+      pkgs.hicolor-icon-theme
+    ]; # Soft-required by noctalia
+
+    programs.noctalia = {
+      enable = true;
+      recommendedServices.enable = true;
+    };
 
     home-manager.users = glib.eachHumanUser' (
       name: hm_args: {
-        imports = [
-          inputs.noctalia.homeModules.default
-        ];
-
         systemd.user.services.noctalia.Unit.PartOf = lib.mkForce [ "niri-session.target" ];
 
         programs = {
