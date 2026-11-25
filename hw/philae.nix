@@ -17,6 +17,7 @@
   boot.initrd.availableKernelModules = [
     "ata_piix"
     "uhci_hcd"
+    "virtio_blk"
     "virtio_pci"
     "virtio_scsi"
     "sd_mod"
@@ -27,12 +28,12 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/130d7089-af5e-4335-b7fc-310b93c4b65c";
+    device = "/dev/disk/by-label/nixos";
     fsType = "ext4";
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/503e7a33-d426-41c5-81a6-da88bc073cf9"; }
+    { device = "/dev/disk/by-label/swap"; }
   ];
 
 }

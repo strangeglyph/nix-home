@@ -2,13 +2,11 @@
   config,
   lib,
   nodes,
-  inputs,
   ...
 }:
 let
   inherit (lib) mkIf mkOption types;
   gservices = config.globals.services;
-  nixpkgs-unstable = import inputs.nixpkgs-unstable { };
   cfg = config.glyph.immich;
   glib = config.glib;
 in
@@ -27,8 +25,6 @@ in
 
     services.immich = {
       enable = true;
-      # TODO(26.11) immich in 26.05 is EOL and declared insecure
-      package = nixpkgs-unstable.immich;
 
       host = gservices.headscale.myAddr;
       port = gservices.immich.bindport;

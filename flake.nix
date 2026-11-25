@@ -3,20 +3,20 @@
 
   inputs = {
     nixpkgs = {
-      url = "github:nixos/nixpkgs/nixos-26.05";
+      url = "github:nixos/nixpkgs/nixos-26.11";
     };
     nixpkgs-unstable = {
       url = "github:nixos/nixpkgs/nixos-unstable";
     };
     nixpkgs-small = {
-      url = "github:nixos/nixpkgs/nixos-26.05-small";
+      url = "github:nixos/nixpkgs/nixos-26.11-small";
     };
     flake-compat = {
       url = "https://git.lix.systems/lix-project/flake-compat/archive/main.tar.gz";
       flake = false;
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/master"; # "/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     colmena = {
@@ -26,10 +26,6 @@
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     firefox = {
       url = "github:nix-community/flake-firefox-nightly";
@@ -57,10 +53,6 @@
     };
     cartograph = {
       url = "github:strangeglyph/cartograph";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    starship-jj = {
-      url = "gitlab:lanastara_foss/starship-jj";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

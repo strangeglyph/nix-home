@@ -55,25 +55,7 @@ in
 
     # Security hotfixes
     nixpkgs.overlays = [
-      # https://github.com/NixOS/nixpkgs/pull/576865
-      (final: prev: {
-        inherit (nixpkgs-small)
-          php
-          php82
-          php83
-          php84
-          php85
-          nextcloud
-          ;
-      })
-      # https://github.com/NixOS/nixpkgs/pull/589970
-      (final: prev: {
-        inherit (nixpkgs-small)
-          nginx
-          nginxStable
-          nginxMainline
-          ;
-      })
+
     ];
   };
 }

@@ -81,9 +81,8 @@ in
       appendOnly = true;
       extraFlags = [
         "--tls"
-        # not supported in version currently in 25.05
-        # TODO wait for update and reenable
-        # "--tls-min-ver" "1.3"
+        "--tls-min-ver"
+        "1.3"
         "--tls-cert"
         "${config.globals.acme.mkChain g_restic_server.domain}"
         "--tls-key"

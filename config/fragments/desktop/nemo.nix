@@ -22,7 +22,6 @@ in
     environment.systemPackages = [
       pkgs.file-roller # compression gui
       nemo
-      pkgs.jmtpfs
     ];
 
     xdg = {

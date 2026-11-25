@@ -44,9 +44,6 @@ in
         dbhost = "/run/postgresql";
         dbname = "nextcloud";
         dbpassFile = "/var/nextcloud/db-pass";
-
-        adminuser = "glyph";
-        adminpassFile = "/var/nextcloud/admin-pass";
       };
 
       settings = {
