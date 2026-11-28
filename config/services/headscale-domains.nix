@@ -9,6 +9,45 @@ let
   gservices = config.globals.services;
   gheadscale = gservices.headscale;
   domains = config.glyph.vpn.domains;
+  mkInternal = name: "${name}.internal";
+
+  full-certs = lib.mapAttrs' (
+    name: _: lib.nameValuePair (gheadscale.mkSub name) { group = "nginx"; }
+  ) domains;
+
+  full-vhosts = lib.mapAttrs' (
+    name: cfg:
+    lib.nameValuePair (gheadscale.mkSub name) (
+      mkIf (cfg.nginx.enable) (
+        lib.mkMerge [
+          (gservices.nginx.mkReverseProxy {
+            proto = "http";
+            domain = "127.0.0.1";
+            port = cfg.nginx.upstream_port;
+            acme_host = gheadscale.mkSub name;
+            listen = [ gheadscale.myAddr ];
+          })
+          cfg.nginx.extraConfig
+        ]
+      )
+    )
+  ) domains;
+  internal-vhosts = lib.mapAttrs' (
+    name: cfg:
+    lib.nameValuePair (mkInternal name) (
+      mkIf (cfg.nginx.enable) {
+        globalRedirect = gheadscale.mkSub name;
+        listenAddresses = [ gheadscale.myAddr ];
+      }
+    )
+  ) domains;
+
+  full-dns = lib.map gheadscale.mkDnsEntry (lib.attrNames domains);
+  internal-dns = lib.map (host: {
+    name = mkInternal host;
+    type = "A";
+    value = gheadscale.myAddr;
+  }) (lib.attrNames domains);
 in
 {
   options.glyph.vpn.domains = mkOption {
@@ -38,28 +77,13 @@ in
         "headscale"
       ])
       {
-        security.acme.certs = lib.mapAttrs' (
-          name: _: lib.nameValuePair (gheadscale.mkSub name) { group = "nginx"; }
-        ) domains;
+        security.acme.certs = full-certs;
 
-        services.nginx.virtualHosts = lib.mapAttrs' (
-          name: cfg:
-          lib.nameValuePair (gheadscale.mkSub name) (
-            mkIf (cfg.nginx.enable) (
-              lib.mkMerge [
-                (gservices.nginx.mkReverseProxy {
-                  proto = "http";
-                  domain = "127.0.0.1";
-                  port = cfg.nginx.upstream_port;
-                  acme_host = gheadscale.mkSub name;
-                  listen = [ gheadscale.myAddr ];
-                })
-                cfg.nginx.extraConfig
-              ]
-            )
-          )
-        ) domains;
+        services.nginx.virtualHosts = lib.mkMerge [
+          full-vhosts
+          internal-vhosts
+        ];
 
-        glyph.transpose.headscale.dns = lib.map gheadscale.mkDnsEntry (lib.attrNames domains);
+        glyph.transpose.headscale.dns = full-dns ++ internal-dns;
       };
 }
