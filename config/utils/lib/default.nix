@@ -6,9 +6,16 @@
 }:
 let
   humanUsers = lib.attrNames config.glyph.users;
+  # generate an attrset for a user based on their name and their `glyph.users` config
+  # formally, 
   # provided a function `f: name -> attrset -> attrset,
   # generate { [name :: f name (glyph.users.name)] }
   eachHumanUser = lib.flip lib.mapAttrs config.glyph.users;
+  # generate an attrset for a user based on just their name
+  # formally,
+  # provided a function `f: name -> attrset`,
+  # generate { [name :: f name ]}
+  # e.g. `home-manager.users = eachHumanUser' (_: { programs.git.enable = true; });`
   eachHumanUser' = lib.genAttrs humanUsers;
   eachHumanUserAndRoot = lib.flip lib.mapAttrs ({ root = { }; } // config.glyph.users);
   eachHumanUserAndRoot' = lib.genAttrs (lib.uniqueStrings (humanUsers ++ [ "root" ]));
