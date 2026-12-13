@@ -73,6 +73,8 @@ in
       };
     };
 
+    systemd.services.headscale.after = [ "kanidm.service" ];
+
     services.nginx = {
       enable = true;
       virtualHosts."${globals_hs.domain}" = {
